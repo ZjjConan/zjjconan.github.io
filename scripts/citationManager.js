@@ -33,6 +33,9 @@ class CitationManager {
 
   async loadBibtex(bibtexFile) {
     const response = await fetch(bibtexFile);
+    if (!response.ok) {
+      throw new Error(`Failed to load ${bibtexFile}: HTTP ${response.status}`);
+    }
     const bibtex = await response.text();
     this.parseBibtex(bibtex);
   }
@@ -83,8 +86,19 @@ class PublicationView {
       container.appendChild(pubElement);
     });
 
-    if (typeof MathJax !== 'undefined') {
-      MathJax.typesetPromise();
+    this.typesetPublications(container);
+  }
+
+  async typesetPublications(container) {
+    // If MathJax hasn't loaded yet, its initial page scan will handle this list.
+    const math = window.MathJax;
+    if (!math?.startup?.promise) return;
+
+    try {
+      await math.startup.promise;
+      await math.typesetPromise([container]);
+    } catch (error) {
+      console.warn('Publication math rendering failed:', error);
     }
   }
 
