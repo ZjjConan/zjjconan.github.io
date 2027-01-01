@@ -111,22 +111,37 @@ a:hover {
 }
 
 /* News section */
-#news-toggle {
-  background: var(--light-gray);
-  color: var(--dark-blue);
-  padding: 8px 16px;
-  border: 1px solid var(--dark-blue);
-  border-radius: 4px;
-  font: inherit;
-  cursor: pointer;
+/* Keep the scrollbar on the left and English text left-to-right. */
+.news-scroll {
+  direction: rtl;
+  max-height: min(28rem, 55vh);
+  overflow-y: auto;
+  padding-left: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dark-blue) var(--light-gray);
 }
 
-#news-toggle:hover {
+.news-scroll:focus-visible {
+  outline: 2px solid var(--medium-blue);
+  outline-offset: 4px;
+}
+
+.news-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.news-scroll::-webkit-scrollbar-track {
+  background: var(--light-gray);
+}
+
+.news-scroll::-webkit-scrollbar-thumb {
   background: var(--dark-blue);
-  color: white;
+  border-radius: 6px;
 }
 
 .news-item {
+  direction: ltr;
+  overflow-wrap: anywhere;
   margin-bottom: 8px;
   line-height: 1.45;
 }

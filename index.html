@@ -33,19 +33,6 @@
   <script src="scripts/citationManager.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
-      const olderNews = Array.from(document.querySelectorAll('.news-item')).slice(10);
-      const toggle = document.getElementById('news-toggle');
-      if (olderNews.length) {
-        function showOlderNews(expanded) {
-          olderNews.forEach(item => { item.hidden =!expanded; });
-          toggle.setAttribute('aria-expanded', String(expanded));
-          toggle.textContent = expanded ? 'Show less' : 'Show more news';
-        }
-        showOlderNews(false);
-        toggle.hidden = false;
-        toggle.addEventListener('click', () => showOlderNews(olderNews[0].hidden));
-      }
-
       const selectedKeys = ['Yang2026SSLvMB', 'Yang2026MMApp', 'Yang2025PredRNet', 'Yang2025LwEIB', 'Yang2021SimAM'];
       new PublicationApp().initialize(selectedKeys);
     });
@@ -89,7 +76,8 @@
         the Best Paper Nomination Award at ICME 2017.
       </p>
 
-      <h2>News</h2>
+      <h2 id="news-heading">News</h2>
+      <div class="news-scroll" role="region" aria-labelledby="news-heading" tabindex="0">
       <div class="news-item">
         <span class="news-date">[2026.08.31 🎉]</span> – 
         Our SSLvMB paper in <span class="news-venue"><i>Science Advances</i></span> is now online. <a href="https://www.science.org/doi/10.1126/sciadv.aea7202">Read the paper</a> or visit the <a href="https://github.com/ZjjConan/AVR-SSLvMB">project repository</a>.
@@ -173,7 +161,7 @@
         as an <b>Associate Professor</b>. Feel free to contact me if you are interested in our research.
       </div>
 
-      <button id="news-toggle" type="button" hidden>Show more news</button>
+      </div>
 
       <div class="selected-pubs">
         <h2>Selected Publications</h2>
