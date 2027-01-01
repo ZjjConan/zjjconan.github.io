@@ -3,37 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LX.Yang | SYSU</title>
+  <title>Lingxiao Yang | Sun Yat-sen University</title>
+  <meta name="description" content="Lingxiao Yang is an associate professor at Sun Yat-sen University studying computer vision, machine learning, and neuroscience.">
+  <link rel="canonical" href="https://zjjconan.github.io/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lingxiao Yang | Sun Yat-sen University">
+  <meta property="og:description" content="Lingxiao Yang is an associate professor at Sun Yat-sen University studying computer vision, machine learning, and neuroscience.">
+  <meta property="og:url" content="https://zjjconan.github.io/">
+  <meta property="og:image" content="https://zjjconan.github.io/images/lingxiao_yang.jpg">
+  <meta property="og:image:alt" content="Lingxiao Yang">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Lingxiao Yang",
+    "jobTitle": "Associate Professor",
+    "worksFor": {"@type": "CollegeOrUniversity", "name": "Sun Yat-sen University"},
+    "url": "https://zjjconan.github.io/",
+    "image": "https://zjjconan.github.io/images/lingxiao_yang.jpg",
+    "sameAs": [
+      "https://scholar.google.com/citations?user=jUDQ8OUAAAAJ",
+      "https://github.com/ZjjConan"
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="style.css">
   <!-- Citation system -->
   <script src="scripts/citationManager.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', async function() {
-      const cm = new CitationManager();
-      await cm.loadBibtex('materials/publications.bib');
-      
-      // Selected publications
-      const selectedKeys = ['Yang2026SSLvMB', 'Yang2026MMApp', 'Yang2025PredRNet', 'Yang2025LwEIB', 'Yang2021SimAM'];
-      const pubs = cm.getPublications(selectedKeys);
-      const pv = new PublicationView();
-      
-      const container = document.querySelector('.selected-pubs .pub-list');
-      if (container) {
-        container.innerHTML = '';
-        pubs.forEach((pub, index) => {
-          const div = document.createElement('div');
-          div.className = 'pub-item';
-          // 传入序号 index + 1
-          div.innerHTML = pv.generatePublicationHTML(pub, index + 1);
-          container.appendChild(div);
-        });
+    document.addEventListener('DOMContentLoaded', function() {
+      const olderNews = Array.from(document.querySelectorAll('.news-item')).slice(10);
+      const toggle = document.getElementById('news-toggle');
+      if (olderNews.length) {
+        function showOlderNews(expanded) {
+          olderNews.forEach(item => { item.hidden =!expanded; });
+          toggle.setAttribute('aria-expanded', String(expanded));
+          toggle.textContent = expanded ? 'Show less' : 'Show more news';
+        }
+        showOlderNews(false);
+        toggle.hidden = false;
+        toggle.addEventListener('click', () => showOlderNews(olderNews[0].hidden));
       }
+
+      const selectedKeys = ['Yang2026SSLvMB', 'Yang2026MMApp', 'Yang2025PredRNet', 'Yang2025LwEIB', 'Yang2021SimAM'];
+      new PublicationApp().initialize(selectedKeys);
     });
   </script>
 </head>
 <body>
   <header class="header">
-    <div class="name-title">LX. Yang | SYSU</div>
+    <h1 class="name-title">Lingxiao Yang | SYSU</h1>
     <nav class="nav">
       <a href="index.html" class="nav-link active">Home</a>
       <a href="publications.html" class="nav-link">Publications</a>
@@ -51,7 +71,7 @@
         <p>Emails: yanglx9@mail.sysu.edu.cn | lingxiao.yang717@gmail.com</p>
         <div class="social-links">
           <a href="materials/cv_lxyang.pdf" target="_blank"><img src="images/cv-thumb.svg" alt="CV" class="social-icon"></a>
-          <a href="https://scholar.google.com/citations?user=jUDQ8OUAAAAJ&hl=zh-CN&authuser=1" target="_blank"><img src="images/googlescholar-thumb.svg" alt="Google Scholar" class="social-icon"></a>
+          <a href="https://scholar.google.com/citations?user=jUDQ8OUAAAAJ" target="_blank"><img src="images/googlescholar-thumb.svg" alt="Google Scholar" class="social-icon"></a>
           <a href="https://github.com/zjjconan" target="_blank"><img src="images/github-thumb.svg" alt="GitHub" class="social-icon"></a>
         </div>
       </div>
@@ -59,10 +79,10 @@
     
     <section class="bio">
       <p>I am an Associate Professor at the School of Systems Science and Engineering, Sun Yat-sen University. 
-        Previously, I worked as a Post-Doctoral Researcher at Sun Yat-sen University, Guangzhou, China. 
+        Previously, I worked as a postdoctoral researcher at Sun Yat-sen University, Guangzhou, China.
         <br>
-        My research interests include at the intersection of computer vision, machine learning, and neuroscience.
-        I have published over 50 papers in leading journals and conferences, including Science Advances, T-PAMI, IJCV, ICML, CVPR, and AAAI, etc. 
+        My research lies at the intersection of computer vision, machine learning, and neuroscience.
+        I have published over 50 papers in leading journals and conferences, including Science Advances, TPAMI, IJCV, ICML, CVPR, and AAAI.
         <br>
         My work has received recognition through awards such as 
         the Young Excellent Paper Nomination Award at the 2024 World Artificial Intelligence Conference and 
@@ -72,8 +92,7 @@
       <h2>News</h2>
       <div class="news-item">
         <span class="news-date">[2026.08.31 🎉]</span> – 
-        Our SSLvMB in <span class="news-venue"><i>Science Advances</i></span> is online, please <a href="https://www.science.org/doi/10.1126/sciadv.aea7202">check it</a>.
-        All codes will be available soon.
+        Our SSLvMB paper in <span class="news-venue"><i>Science Advances</i></span> is now online. <a href="https://www.science.org/doi/10.1126/sciadv.aea7202">Read the paper</a> or visit the <a href="https://github.com/ZjjConan/AVR-SSLvMB">project repository</a>.
       </div>
       <div class="news-item">
         <span class="news-date">[2026.07.27 🎓]</span> – 
@@ -82,21 +101,21 @@
       <div class="news-item">
         <span class="news-date">[2026.07.10 🎉]</span> – 
         Two of our recent papers have been accepted by <span class="news-venue"><i>ACM MM 2026</i></span>. 
-        Congratulations to all the authors !
+        Congratulations to all the authors!
       </div>
       <div class="news-item">
         <span class="news-date">[2026.07.06 🎉]</span> – 
         Two recent papers on 
         <b>vision-language model adaptation</b> and <b>self-supervised concept learning</b> 
-        have been accepted by <span class="news-venue"><i>T-PAMI</i></span> (code: <a href="https://github.com/ZjjConan/VLM-MMApp">VLM-MMApp</a>) 
+        have been accepted by <span class="news-venue"><i>TPAMI</i></span> (code: <a href="https://github.com/ZjjConan/VLM-MMApp">VLM-MMApp</a>)
         and <span class="news-venue"><i>Science Advances</i></span>, respectively.  
-        Congratulations to all the authors !
+        Congratulations to all the authors!
       </div>
 
       <div class="news-item">
         <span class="news-date">[2025.12.02 💻]</span> – 
-        Codes for our recently accepted 
-        <span class="news-venue"><i>T-PAMI</i></span> and <span class="news-venue"><i>ICCV</i></span> papers are now available:
+        Code for our recently accepted
+        <span class="news-venue"><i>TPAMI</i></span> and <span class="news-venue"><i>ICCV</i></span> papers is now available:
         <a href="https://github.com/ZjjConan/AVR-PredRNet">AVR-PredRNet</a> and
         <a href="https://github.com/chenqi1126/FreeCP">FreeCP</a>. 
       </div>
@@ -105,7 +124,7 @@
         <span class="news-date">[2025.10.25 🎉]</span> – 
         Our paper,
         <b>"Neural Prediction Errors as a Unified Cue for Abstract Visual Reasoning"</b>,
-        has been accepted by <span class="news-venue"><i>T-PAMI</i></span>. 
+        has been accepted by <span class="news-venue"><i>TPAMI</i></span>.
         This work extends our previous 
         <a href="https://proceedings.mlr.press/v202/yang23r.html">PredRNet (ICML 2023)</a>
         by introducing prediction errors as a unified cue for abstract visual reasoning.
@@ -117,20 +136,20 @@
         <span class="news-date">[2025.07.08 🎉]</span> – 
         Our paper on <b>open-vocabulary semantic segmentation</b> has been accepted by 
         <span class="news-venue"><i>ICCV 2025</i></span>. 
-        Congratulations to <a href="https://scholar.google.com/citations?user=TL4VFM4AAAAJ&hl=zh-CN">Qi Chen</a> !
+        Congratulations to <a href="https://scholar.google.com/citations?user=TL4VFM4AAAAJ&hl=zh-CN">Qi Chen</a>!
       </div>
 
       <div class="news-item">
         <span class="news-date">[2025.05.05 🎉]</span> – 
         Our <a href="https://github.com/ZjjConan/AVR-SSLvMB">SSLvMB code</a> 
-        for <b>RPM-like abstract reasoning</b> is released for submission purposes. 
+        for <b>RPM-like abstract reasoning</b> was released for submission purposes.
       </div>
 
       <div class="news-item">
         <span class="news-date">[2025.05.04 🎉]</span> – 
         Our paper on <b>sky-ground re-identification</b> has been accepted by 
         <span class="news-venue"><i>T-MM</i></span>.
-        The code and newly designed dataset will be released soon.
+        <a href="https://github.com/sysuchx/SkyGroundReID">Project repository</a>.
       </div>
 
       <div class="news-item">
@@ -151,20 +170,22 @@
         <span class="news-date">[2024.10.12 🎓]</span> – 
         I am pleased to join the
         <span class="news-venue"><i>School of Systems Science and Engineering, Sun Yat-sen University</i></span>
-        as an <b>Associate Professor</b>. Feel free to contact me if you are interested in our reserach.
+        as an <b>Associate Professor</b>. Feel free to contact me if you are interested in our research.
       </div>
+
+      <button id="news-toggle" type="button" hidden>Show more news</button>
 
       <div class="selected-pubs">
         <h2>Selected Publications</h2>
         <div class="pub-list">
-          <!-- Selected publications will be inserted here -->
+          <a href="publications.html">View publications</a>
         </div>
       </div>
     </section>
   </main>
   
   <footer class="footer">
-    &copy; 2026 Lingxiao Yang. Last updated: July 2026.
+    &copy; 2027 Lingxiao Yang. Last updated: January 2027.
   </footer>
 </body>
 </html>

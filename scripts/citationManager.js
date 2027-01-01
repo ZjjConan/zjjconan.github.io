@@ -5,9 +5,17 @@ class PublicationApp {
     this.allPublications = [];
   }
 
-  async initialize() {
+  async initialize(selectedKeys) {
+    const container = document.getElementById('publications') || document.querySelector('.pub-list');
+    container.textContent = 'Loading publications...';
     try {
       await this.citationManager.loadBibtex('materials/publications.bib');
+      if (selectedKeys) {
+        const selected = this.citationManager.getPublications(selectedKeys);
+        if (!selected.length) throw new Error('No matching publications');
+        this.publicationView.renderPublications(selected);
+        return;
+      }
       this.allPublications = this.citationManager.getAllPublications();
       const sortedPublications = this.sortPublications(this.allPublications);
       this.publicationView.renderPublications(sortedPublications);
@@ -15,9 +23,9 @@ class PublicationApp {
         this.publicationView.renderPublications(filtered);
       });
     } catch (error) {
-      console.error('Error:', error);
-      document.getElementById('publications').innerHTML = 
-        '<p>Error loading publications. Please try again later.</p>';
+      console.error('Publication loading failed:', error);
+      container.innerHTML = 'Could not load publications. <button type="button">Retry</button>';
+      container.querySelector('button').addEventListener('click', () => this.initialize(selectedKeys));
     }
   }
 
@@ -32,12 +40,29 @@ class CitationManager {
   }
 
   async loadBibtex(bibtexFile) {
-    const response = await fetch(bibtexFile);
-    if (!response.ok) {
-      throw new Error(`Failed to load ${bibtexFile}: HTTP ${response.status}`);
+    try {
+      await this.fetchBibtex(bibtexFile);
+    } catch (error) {
+      console.warn('Retrying publication request:', error);
+      await new Promise(resolve => setTimeout(resolve, 800));
+      await this.fetchBibtex(bibtexFile);
     }
-    const bibtex = await response.text();
-    this.parseBibtex(bibtex);
+  }
+
+  async fetchBibtex(bibtexFile) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+      const response = await fetch(bibtexFile, { signal: controller.signal });
+      if (!response.ok) {
+        throw new Error(`Failed to load ${bibtexFile}: HTTP ${response.status}`);
+      }
+      const bibtex = await response.text();
+      this.parseBibtex(bibtex);
+      if (!this.getAllPublications().length) throw new Error('Empty publication list');
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
   parseBibtex(bibtex) {
@@ -180,7 +205,7 @@ class PublicationView {
   formatAuthors(authors) {
     if (!authors) return 'Unknown author';
     
-    return authors.split('and').map(author => {
+    return authors.split(/\s+and\s+/i).map(author => {
       author = author.trim();
       
       if (author.includes(',')) {

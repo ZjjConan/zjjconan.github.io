@@ -38,6 +38,7 @@ a:hover {
 }
 
 .name-title {
+  margin: 0;
   font-size: 28px;
   font-weight: 600;
   color: var(--dark-blue);
@@ -110,6 +111,21 @@ a:hover {
 }
 
 /* News section */
+#news-toggle {
+  background: var(--light-gray);
+  color: var(--dark-blue);
+  padding: 8px 16px;
+  border: 1px solid var(--dark-blue);
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#news-toggle:hover {
+  background: var(--dark-blue);
+  color: white;
+}
+
 .news-item {
   margin-bottom: 8px;
   line-height: 1.45;
