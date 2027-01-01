@@ -1,5 +1,6 @@
 :root {
   --dark-blue: #2c3e50;
+  --link-blue: #15558a;
   --medium-blue: #3498db;
   --light-gray: #f8f9fa;
   --medium-gray: #646565;
@@ -13,14 +14,14 @@ body {
   font-family: 'Helvetica Neue', Arial, sans-serif;
   line-height: 1.6;
   color: var(--text-color);
-  max-width: 960px;
+  max-width: 860px;
   margin: 0 auto;
   padding: 0 20px;
   font-size: 16px;
 }
 
 a {
-  color: var(--medium-blue);
+  color: var(--link-blue);
   text-decoration: none;
 }
 
@@ -46,10 +47,12 @@ a:hover {
 
 .nav {
   display: flex;
-  gap: 25px;
+  gap: 12px 25px;
+  flex-wrap: wrap;
 }
 
 .nav-link {
+  white-space: nowrap;
   font-size: 16px;
   color: var(--dark-blue);
   position: relative;
@@ -81,13 +84,6 @@ a:hover {
   border-radius: 4px;
   margin-right: 20px;
   border: 1px solid var(--light-gray);
-}
-
-.contact-info {
-  background: none;
-  padding: 0;
-  border-radius: 0;
-  margin: 0;
 }
 
 .social-links {
@@ -235,8 +231,9 @@ h2 {
 }
 
 .pub-venue a {
-  color: var(--medium-blue);
+  color: var(--link-blue);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .pub-venue a:hover {
@@ -306,6 +303,8 @@ h2 {
 
 /* ─── 联系人信息 ─── */
 .contact-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: var(--light-gray);
   padding: 20px;
   border-radius: 4px;
@@ -313,6 +312,24 @@ h2 {
 }
 
 /* ─── 页脚 ─── */
+.awards-services ul {
+  padding-left: 1.6em;
+  margin-top: 0;
+}
+
+.awards-services li {
+  line-height: 1.45;
+  margin-bottom: 2px;
+}
+
+.awards-services li a {
+  display: block;
+}
+
+.awards-services li::marker {
+  color: var(--medium-blue);
+}
+
 .footer {
   margin-top: 50px;
   padding: 20px 0;
@@ -331,7 +348,7 @@ h2 {
   
   .nav {
     margin-top: 15px;
-    flex-wrap: wrap;
+    gap: 12px 18px;
   }
   
   .profile-img {
@@ -340,5 +357,21 @@ h2 {
   
   .pub-number {
     flex: 0 0 2.5em;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-contact {
+    flex-direction: column;
+    margin: 20px 0 0;
+  }
+
+  .profile-img {
+    margin-right: 0;
+  }
+
+  .contact-info {
+    align-self: stretch;
+    margin: 16px 0 0;
   }
 }
