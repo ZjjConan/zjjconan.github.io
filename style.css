@@ -1,6 +1,6 @@
 :root {
   --dark-blue: #2c3e50;
-  --link-blue: #15558a;
+  --link-blue: #2168a6;
   --medium-blue: #3498db;
   --light-gray: #f8f9fa;
   --medium-gray: #646565;
@@ -203,7 +203,7 @@ h2 {
 
 .pub-title a {
   font-weight: 600;
-  color: var(--dark-blue); 
+  color: var(--link-blue);
   text-decoration: none;
 }
 
@@ -320,10 +320,6 @@ h2 {
 .awards-services li {
   line-height: 1.45;
   margin-bottom: 2px;
-}
-
-.awards-services li a {
-  display: block;
 }
 
 .awards-services li::marker {
