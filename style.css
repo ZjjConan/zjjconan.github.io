@@ -203,11 +203,12 @@ h2 {
 
 .pub-title a {
   font-weight: 600;
-  color: var(--link-blue);
+  color: inherit;
   text-decoration: none;
 }
 
-.pub-title a:hover {
+.pub-title a:hover,
+.pub-title a:focus-visible {
   color: var(--medium-blue);
   text-decoration: underline;
 }
